@@ -1,0 +1,206 @@
+;==============================================================================
+; TL4227 - 1. SPANNEN (leva strana dilu)
+;------------------------------------------------------------------------------
+; Zakaznik    : VW          Kundenzeichnung : 0GC 311 293
+; Rohteil     : S13108.00   Vykres          : TL4227, meritko 1:1
+; Stroj       : Scherer Feinbau VDM ("Scherer 80"), vertikalni pick-up
+; Rizeni      : SINUMERIK 840D sl
+; Material    : C45 / Cf53 (1.0503 / 1.1213), cca 200 HB
+; Chlazeni    : emulze 6-8 %, M8
+; Drsnost     : Rz 25 neni-li urceno jinak (poz. 36)
+; Hrany       : srazeno 0,2 (poz. 37)
+;------------------------------------------------------------------------------
+; NULOVY BOD  G54:
+;   Z0 = obrabene volne celo dilu (celo odvracene od sklicidla)
+;   +Z smerem do sklicidla,  X0 = osa vretena,  DIAMON (prumerove programovani)
+;
+; UPINACI PLOCHY dle legendy vykresu:
+;   Spannflaeche  (symbol V) = vnejsi valcova plocha polotovaru, leva cast dilu
+;   Anlageflaeche (symbol O) = celo polotovaru proti dorazu celisti
+;   >>> POTVRDIT upinaci prumer a delku celisti (viz seznam otazek)
+;
+; POZN. K DIRE D59,97 (poz.2):
+;   Dira se na tomto stroji soustruzi POUZE PREDBEZNE, s pridavkem 0,2 na
+;   prumer pro nasledne brouseni (R72). Hotovy rozmer D59,97 +0,008 vznika
+;   az brousenim - stejne tak kruhovitost 0,01 (poz.4) a rovnobeznost
+;   0,007 A (poz.8).
+;
+; ZNAKY OBRABENE V TOMTO UPNUTI:
+;   poz.  2  D59,97 +0,008/0   (dira)      poz. 15  D91,2 +-0,1
+;   poz. 18  D66,15 +-0,15                 poz. 38  D72,625 +-0,075
+;   poz. 17  (D70,8) pomocna               poz. 40  6,95 +-0,05
+;   poz. 16  D72,5                         poz. 42  7,7 +-0,1
+;   poz. 43  min D73,31 - max D73,49       poz.  4  kruhovitost 0,01
+;   detail Z: poz.23 0,275+-0,075, poz.25 8+-0,5 st., poz.27 73+-1 st.,
+;             poz.28 R0,8+-0,1, poz.29 1,15+-0,15, poz.26 kolmost 0,04 A-B
+;   poz.  8  rovnobeznost 0,007 A          delka po 1. upnuti: min. 15,6
+;==============================================================================
+
+;------------------------------------------------------------------------------
+; NASTROJOVY LIST (T-cisla upravit dle osazeni revolveru)
+;------------------------------------------------------------------------------
+; T1 D1  Hrubovaci vnejsi 95 st.   CNMG 120408-PM, P25 (napr. GC4325)
+; T2 D1  Dokoncovaci vnejsi 93 st. VBMT 160404-WF / wiper CNMG 120404-WF
+; T3 D1  Vnitrni hrubovaci         CCMT 09T308, tyc D40 antivibr.
+; T4 D1  Vnitrni dokoncovaci       CCGT 09T304-AL / DCGT 11T302 (GC1115)
+; T5 D1  Zapichovaci b = 3,0 mm    CoroCut 2-edge / MB-07
+; T6 D1  Tvarovy nuz detail Z      >>> profil dle CAD modelu
+;------------------------------------------------------------------------------
+
+;==============================================================================
+; PARAMETRICKY BLOK KONTURY
+;------------------------------------------------------------------------------
+; Prumery jsou prevzaty z vykresu TL4227 (stredni hodnoty tolerancnich poli).
+; OSOVE POLOHY (Z) NA VYKRESE TL4227 NEJSOU - TL4227 je Merkmalszeichnung,
+; plna geometrie je v modelu F1.31122.01-1000_VBZ16 vom 08.10.2015.
+; Parametry oznacene ">>> DOPLNIT" je nutne prevzit z tohoto modelu.
+; Dokud jsou nulove, program se zastavi v bezpecnostni kontrole nize.
+;==============================================================================
+
+; --- PRUMERY (mm, prumerove) ------------------------------------------------
+R1  = 59.974        ; poz. 2  dira D59,97 +0,008/0 -> stred pole (HOTOVY rozmer
+                    ;         po brouseni, na tomto stroji se NEDOSAHUJE)
+R2  = 66.150        ; poz.18  D66,15 +-0,15
+R3  = 70.800        ; poz.17  (D70,8) pomocna kota
+R4  = 72.500        ; poz.16  D72,5
+R5  = 73.400        ; poz.43  min 73,31 / max 73,49 -> stred
+R6  = 91.200        ; poz.15  D91,2 +-0,1
+R7  = 72.625        ; poz.38  D72,625 +-0,075
+
+; --- OSOVE KOTY Z VYKRESU (mm) ----------------------------------------------
+R20 = 6.950         ; poz.40  6,95 +-0,05   >>> POTVRDIT, ke kteremu prvku patri
+R21 = 7.700         ; poz.42  7,7 +-0,1     >>> POTVRDIT, ke kteremu prvku patri
+R22 = 15.600        ; min. celkova delka po 1. upnuti (pred zarovnanim v 2. up.)
+R23 = 1.150         ; poz.29  1,15 +-0,15   (detail Z)
+R24 = 0.275         ; poz.23  0,275 +-0,075 (detail Z)
+
+; --- UHLY A RADIUSY ----------------------------------------------------------
+R40 = 8.00          ; poz.25  8 +-0,5 st.   (detail Z)
+R41 = 73.00         ; poz.27  73 +-1 st.    (detail Z, Prufmass)
+R50 = 0.80          ; poz.28  R0,8 +-0,1    (detail Z)
+
+; --- OSOVE POLOHY JEDNOTLIVYCH PRUMERU  >>> DOPLNIT Z MODELU ----------------
+R60 = 0             ; Z konce prumeru R6  (D91,2)      >>> DOPLNIT
+R61 = 0             ; Z konce prumeru R5  (D73,4)      >>> DOPLNIT
+R62 = 0             ; Z konce prumeru R4  (D72,5)      >>> DOPLNIT
+R63 = 0             ; Z konce prumeru R3  (D70,8)      >>> DOPLNIT
+R64 = 0             ; Z konce prumeru R2  (D66,15)     >>> DOPLNIT
+R65 = 0             ; Z konce prumeru R7  (D72,625)    >>> DOPLNIT
+R66 = 0             ; Z konce diry R1     (D59,97)     >>> DOPLNIT (prubezna?)
+
+; --- TECHNOLOGIE -------------------------------------------------------------
+R70 = 0.30          ; pridavek na prumer pri hrubovani
+R71 = 0.15          ; pridavek na celo pri hrubovani
+R72 = 0.200         ; PRIDAVEK NA BROUSENI diry, NA PRUMER (= 0,1 na stranu)
+                    ; zadano zakaznikem; pro pridavek na stranu zmenit na 0.400
+R73 = R1-R72        ; soustruzeny rozmer diry pred brousenim = D59,774
+                    ; soustruzena tolerance: +-0,05 (brouseni si vezme zbytek)
+R80 = 2500          ; omezeni otacek LIMS [1/min]       >>> DOPLNIT dle stroje
+R81 = 2.0           ; bezpecnostni odstup v Z [mm]
+R82 = 3.0           ; bezpecnostni odstup v X [mm]
+
+;==============================================================================
+; BEZPECNOSTNI KONTROLA UPLNOSTI KONTURY
+;==============================================================================
+IF (R60==0) OR (R61==0) OR (R62==0) OR (R63==0) OR (R64==0) OR (R65==0) OR (R66==0)
+  MSG("TL4227 1.SP: OSOVE KOTY R60-R66 NEJSOU DOPLNENY - PROGRAM NELZE SPUSTIT")
+  M0
+  M30
+ENDIF
+
+;==============================================================================
+N10  ; ---------- ZAKLADNI NASTAVENI ----------
+G54 G18 G40 G90 DIAMON
+G95 SOFT FFWON
+MSG("TL4227 - 1. SPANNEN")
+
+N20  ; ---------- OP 10: ZAROVNANI CELA (hrubovani + dokonceni) ----------
+T="ROUGH_OD" D1                      ; T1
+M4                                   ; >>> POTVRDIT smysl otaceni dle stroje
+G96 S240 LIMS=R80 M8
+G0 X=R6+R82 Z=R81
+G1 Z=R71 F0.30                       ; hrubovani cela, pridavek R71
+G1 X=R73-R82 F0.28                   ; >>> predpoklada predlitou diru v polotovaru
+G0 Z=R81
+T="FIN_OD" D1                        ; T2
+G96 S280 LIMS=R80
+G0 X=R6+R82 Z=R81
+G1 Z0 F0.15                          ; dokonceni cela na Z0 = zaklad delek
+G1 X=R73-R82 F0.12
+G0 Z=R81
+
+N30  ; ---------- OP 20: HRUBOVANI VNEJSI KONTURY ----------
+T="ROUGH_OD" D1
+G96 S240 LIMS=R80 M8
+G0 X=R6+R82 Z=R81
+CYCLE95("KON_1SP_A",2.5,R71,R70,0,0.30,0.15,0.15,1,0,0,1)
+G0 X=R6+R82 Z=R81
+
+N40  ; ---------- OP 30: DOKONCENI VNEJSI KONTURY ----------
+T="FIN_OD" D1
+G96 S280 LIMS=R80 M8
+G0 X=R6+R82 Z=R81
+CYCLE95("KON_1SP_A",0,0,0,0,0.30,0.15,0.15,5,0,0,1)
+G0 X=R6+R82 Z=R81
+
+N50  ; ---------- OP 40: HRUBOVANI DIRY D59,97 ----------
+; >>> POZOR: predpoklada se predlity/predkovany otvor v polotovaru S13108.00.
+;     Pokud otvor v polotovaru neni, je nutne doplnit vrtani - viz otazky.
+T="ROUGH_ID" D1                      ; T3
+G96 S200 LIMS=R80 M8
+G0 X=R73-R82 Z=R81
+CYCLE95("KON_1SP_I",1.5,R71,R70,0,0.20,0.12,0.12,3,0,0,1)
+G0 Z=R81
+
+N60  ; ---------- OP 50: DOKONCENI DIRY PRED BROUSENIM na D59,774 +-0,05 ----------
+; Dira D59,97 +0,008 (poz.2) se na tomto stroji NEDOKONCUJE na hotovo -
+; zustava pridavek R72 = 0,2 na prumer pro brouseni.
+; Soustruzeny rozmer R73 = 59,774. Tolerance soustruzeni +-0,05.
+; Pozadavek na tento prujezd je rovnomerny pridavek a cisty povrch
+; (cca Rz 10-16), aby brusny kotouc bral po celem obvodu stejne.
+; POZOR: kruhovitost 0,01 (poz.4) a rovnobeznost 0,007 A (poz.8) se timto
+;        prujezdem NEZAJISTUJI - jsou veci brouseni. >>> POTVRDIT.
+T="FIN_ID" D1                        ; T4
+G96 S230 LIMS=R80 M8
+G0 X=R73-R82 Z=R81
+G1 Z0.4 F0.20
+G1 X=R73 Z=-0.4 F0.12                ; srazeni 0,4x45 na vstupu do diry
+                                     ; (po brouseni +0,1/stranu zbyde cca 0,3;
+                                     ;  srazeni 0,2 by po brouseni zmizelo na 0,1)
+G1 Z=R66 F0.12                       ; prujezd dirou na D59,774
+G1 X=R73-1.0 F0.15                   ; odjezd od steny
+G0 Z=R81
+
+N70  ; ---------- OP 60: ZAPICH / DRAZKA (poz. 40 a 42) ----------
+; >>> Vzajemna vazba kot 6,95 +-0,05 a 7,7 +-0,1 neni z TL4227 jednoznacna.
+;     Sablona CYCLE93 pripravena, parametry doplnit po vyjasneni.
+;     CYCLE93(SPD,SPL,WIDG,DIAG,STA1,ANG1,ANG2,RCO1,RCO2,RCI1,RCI2,
+;             FAL1,FAL2,IDEP,DTB,VARI)
+; T="GROOVE" D1                      ; T5, b = 3,0 mm
+; G96 S170 LIMS=R80 M8
+; G0 X=R6+R82 Z=R81
+; CYCLE93(R6, -R20, <sirka>, <hloubka>, 0,0,0, 0.2,0.2, 0,0, 0,0, 1.5, 0.2, 5)
+; G0 X=R6+R82 Z=R81
+
+N80  ; ---------- OP 70: DETAIL Z (R0,8 / 8 st. / 73 st. / 1,15 / 0,275) ----------
+; Kolmost 0,04 A-B (poz.26) -> profil dokoncit v jednom upnuti, jednim nastrojem.
+; >>> Tvar profilu vyzaduje presnou konturu z modelu; provedeni tvarovym nozem T6
+;     nebo kopirovanim dokoncovacim nozem - rozhodnout po dodani modelu.
+; T="FORM_Z" D1                      ; T6
+; G96 S150 LIMS=R80 M8
+; ...
+
+N90  ; ---------- OP 80: SRAZENI HRAN 0,2 (poz. 37) ----------
+T="FIN_OD" D1
+G96 S260 LIMS=R80 M8
+G0 X=R6+R82 Z=R81
+G1 Z=0.2 F0.12
+G1 X=R6-0.4 Z=-0.2 F0.10             ; sraz. 0,2x45 na vnejsi hrane celo/D91,2
+G0 X=R6+R82 Z=R81
+
+N100 ; ---------- KONEC ----------
+M9
+G0 X=R6+20 Z=50
+M5
+MSG("TL4227 1.SP HOTOVO - delka min. 15,6 pro 2. upnuti")
+M30

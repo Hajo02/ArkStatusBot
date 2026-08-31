@@ -1,0 +1,49 @@
+;==============================================================================
+; KON_1SP_A.SPF - vnejsi kontura, TL4227, 1. SPANNEN
+;------------------------------------------------------------------------------
+; Kontura pro CYCLE95. Programuje se od cela (Z0) smerem do sklicidla (+Z).
+; Prumery R1..R7 a osove polohy R60..R66 jsou definovany v TL4227_1SP.MPF.
+;
+; !! POZOR - PORADI PRVKU JE NAVRH !!
+; Vzajemne poradi prumeru D91,2 / D73,4 / D72,625 / D72,5 / D70,8 / D66,15
+; podel osy Z z vykresu TL4227 nevyplyva. Nize uvedene poradi je nutne
+; overit proti modelu F1.31122.01-1000_VBZ16 a pripadne prerovnat.
+; Radiusy a srazeni na prechodech doplnit dle modelu (obecne hrany 0,2).
+;==============================================================================
+
+G18 DIAMON
+
+; --- start kontury na cele ---------------------------------------------------
+G0 X=R73 Z0                          ; start na predbrusnem prumeru diry, celo Z0
+
+; --- celo -> nejvetsi prumer -------------------------------------------------
+G1 X=R6-0.4 Z0                       ; celo az k hrane D91,2
+G1 X=R6     Z=-0.2  CHR=0            ; srazeni 0,2 (poz.37)
+
+; --- D91,2 (poz.15) ----------------------------------------------------------
+G1 X=R6  Z=R60                       ; valec D91,2 do Z=R60
+
+; --- prechod na D73,31-73,49 (poz.43) ---------------------------------------
+G1 X=R5  Z=R60                       ; celni prechod
+G1 X=R5  Z=R61                       ; valec D73,4 do Z=R61
+
+; --- D72,625 (poz.38) --------------------------------------------------------
+G1 X=R7  Z=R61
+G1 X=R7  Z=R65
+
+; --- D72,5 (poz.16) ----------------------------------------------------------
+G1 X=R4  Z=R65
+G1 X=R4  Z=R62
+
+; --- D70,8 (poz.17, pomocna) -------------------------------------------------
+G1 X=R3  Z=R62
+G1 X=R3  Z=R63
+
+; --- D66,15 (poz.18) ---------------------------------------------------------
+G1 X=R2  Z=R63
+G1 X=R2  Z=R64
+
+; --- vystup kontury ----------------------------------------------------------
+G1 X=R2  Z=R22                       ; az na min. delku 15,6
+
+M17
