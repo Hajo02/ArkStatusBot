@@ -27,7 +27,14 @@ class Program
         _client.Ready += ClientReady;
         _client.MessageReceived += HandleMessage;
 
-        await _client.LoginAsync(TokenType.Bot, "MTQ2ODIxMTkzMzM0NDk2MDY2OA.GVYTzp.IJWY3whfcM3DiXz4FspfMCA2ZVhj2Cp_n_ZT6k");
+        var token = Environment.GetEnvironmentVariable("DISCORD_TOKEN");
+        if (string.IsNullOrWhiteSpace(token))
+        {
+            Console.WriteLine("❌ Chýba premenná prostredia DISCORD_TOKEN.");
+            return;
+        }
+
+        await _client.LoginAsync(TokenType.Bot, token);
         await _client.StartAsync();
 
         await Task.Delay(-1);
