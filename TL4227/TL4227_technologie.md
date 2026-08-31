@@ -38,7 +38,7 @@ s čistotou dosedací plochy z 1. upnutí — bez otřepů, ofuk před založen�
 | 20 | Hrubování vnější kontury (CYCLE95 VARI=1), přídavek 0,3/Ø · 0,15 čelo | T1 |
 | 30 | Dokončení vnější kontury (CYCLE95 VARI=5): Ø91,2 / Ø73,4 / Ø72,625 / Ø72,5 / Ø70,8 / Ø66,15 | T2 |
 | 40 | Hrubování díry Ø59,97 (CYCLE95 VARI=3) | T3 |
-| 50 | Dokončení díry Ø59,97 +0,008 — samostatný průjezd, po tepelném ustálení | T4 |
+| 50 | Dokončení díry **na Ø59,774 ±0,05** (přídavek 0,2/Ø na broušení) | T4 |
 | 60 | Zápich / drážka (poz. 40 = 6,95 ±0,05; poz. 42 = 7,7 ±0,1) | T5 |
 | 70 | Detail Z: R0,8 / 8° / 73° / 1,15 / 0,275 — kolmost 0,04 A-B | T6 |
 | 80 | Sražení hran 0,2, odjehlení | T2 |
@@ -73,11 +73,14 @@ Programováno `G96` s omezením `LIMS` (doplnit max. otáčky vřetena), dokonč
 
 ## 4. Kritická místa
 
-- **Ø59,97 +0,008 / 0 (poz. 2)** — pásmo 8 µm, prakticky IT5. Na měkkém soustružení C45
-  v sérii spotřebuje teplotní drift dílu a stroje celé pásmo. Buď je to předobrobený rozměr
-  s přídavkem na broušení (parametr `R72`), nebo se dokončuje s měřením a automatickou
-  korekcí. **Rozhodnutí patří do zadání, ne do programu.**
-- **Kruhovitost 0,01 (poz. 4)** a **rovnoběžnost 0,007 A (poz. 8)** — rovněž brusné hodnoty.
+- **Ø59,97 +0,008 / 0 (poz. 2)** — **řešeno broušením.** Na soustruhu se díra obrábí pouze
+  předběžně na **Ø59,774 ±0,05**, tj. přídavek `R72 = 0,2 na průměr` (0,1 na stranu).
+  Požadavek na soustružený průjezd je rovnoměrný přídavek a čistý povrch (cca Rz 10–16),
+  aby kotouč bral po celém obvodu stejně.
+  *Sražení na vstupu do díry se soustruží 0,4×45°* — po broušení (+0,1/stranu) z něj zbude
+  cca 0,3, kdežto sražení 0,2 by se smrsklo na 0,1.
+- **Kruhovitost 0,01 (poz. 4)** a **rovnoběžnost 0,007 A (poz. 8)** — vztahují se k díře,
+  takže je zajišťuje broušení, ne soustružení. **Potvrdit.**
 - **11,5 ±0,05 bei Ø72,5 (poz. 12)** — kóta přes obě upnutí; přesnost dosednutí na základnu A
   jde přímo do tolerance. Kontrola prvního kusu + korekce délky.
 - **Prüfmaße** (v oválu, kontrolní míry): poz. 27 = 73° ±1°, poz. 20 = 5,83° ±0,16°.

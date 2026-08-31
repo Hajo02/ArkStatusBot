@@ -20,6 +20,10 @@
 ;       Na tom zavisi splneni kolmosti 0,08 A-B (poz.13) a rovnobeznosti
 ;       0,02 B (poz.14) - dosedaci plochy musi byt ciste a bez otrepu.
 ;
+; POZN.: dira D59,97 je pri 2. upnuti jeste NEDOBROUSENA (D59,774),
+;        vsechny prujezdy k ose s tim pocitaji. Brouseni nasleduje az po
+;        soustruzeni obou upnuti.
+;
 ; ZNAKY OBRABENE V TOMTO UPNUTI:
 ;   poz.  1  D93,5 +0,1/0            poz. 10  14,6 +-0,1 (celkova delka)
 ;   poz. 34  D92 (pomocna)           poz. 33  13,5 +-0,1
@@ -48,7 +52,10 @@
 ;==============================================================================
 
 ; --- PRUMERY -----------------------------------------------------------------
-R1  = 59.974        ; poz. 2  (D59,97 +0,008/0) - pomocna, hotova z 1. upnuti
+R1  = 59.974        ; poz. 2  (D59,97 +0,008/0) - pomocna; HOTOVY rozmer vznika
+                    ;         az brousenim po soustruzeni (viz 1. upnuti)
+R72 = 0.200         ; pridavek na brouseni diry, NA PRUMER (shodne s 1. upnutim)
+R73 = R1-R72        ; skutecny stav diry pri 2. upnuti = D59,774
 R4  = 72.500        ; poz.16  D72,5 (vazba ke kote 11,5 +-0,05)
 R8  = 93.550        ; poz. 1  D93,5 +0,1/0 -> stred pole
 R9  = 92.000        ; poz.34  D92 (pomocna, detail Y)
@@ -106,13 +113,13 @@ M4                                   ; >>> POTVRDIT smysl otaceni dle stroje
 G96 S240 LIMS=R80 M8
 G0 X=R8+R82 Z=R81
 G1 Z=R71 F0.30                       ; hrubovani cela s pridavkem R71
-G1 X=R1-R82 F0.28
+G1 X=R73-R82 F0.28
 G0 Z=R81
 T="FIN_OD" D1
 G96 S280 LIMS=R80
 G0 X=R8+R82 Z=R81
 G1 Z0 F0.15                          ; celo na hotovo -> celkova delka 14,6
-G1 X=R1-R82 F0.12
+G1 X=R73-R82 F0.12
 G0 Z=R81
 
 N30  ; ---------- OP 20: HRUBOVANI VNEJSI KONTURY ----------

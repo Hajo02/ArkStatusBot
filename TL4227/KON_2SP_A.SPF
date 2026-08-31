@@ -12,7 +12,8 @@
 G18 DIAMON
 
 ; --- start kontury na cele ---------------------------------------------------
-G0 X=R1  Z0                          ; start u diry D59,97, celo Z0 (zakladna A)
+G0 X=R73 Z0                          ; start u diry D59,774 (nedobrousena),
+                                     ; celo Z0 = zakladna A
 
 ; --- celo -> D92 (pomocna, poz.34) ------------------------------------------
 G1 X=R9-0.4 Z0

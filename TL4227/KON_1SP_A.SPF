@@ -14,7 +14,7 @@
 G18 DIAMON
 
 ; --- start kontury na cele ---------------------------------------------------
-G0 X=R1  Z0                          ; start na prumeru diry, celo Z0
+G0 X=R73 Z0                          ; start na predbrusnem prumeru diry, celo Z0
 
 ; --- celo -> nejvetsi prumer -------------------------------------------------
 G1 X=R6-0.4 Z0                       ; celo az k hrane D91,2
