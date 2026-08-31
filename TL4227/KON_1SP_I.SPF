@@ -1,0 +1,20 @@
+;==============================================================================
+; KON_1SP_I.SPF - vnitrni kontura (dira D59,97), TL4227, 1. SPANNEN
+;------------------------------------------------------------------------------
+; Kontura pro CYCLE95, VARI=3 (podelne vnitrni hrubovani).
+; R1 = D59,97 (stred tolerancniho pole), R66 = Z konce diry, R72 = pridavek
+; na brouseni (0 = dira se dokoncuje na hotovo na tomto stroji).
+;
+; >>> OVERIT: je dira v polotovaru S13108.00 predlita/predkovana a na jaky
+;     rozmer? Je prubezna nebo slepa? Bez toho nelze urcit hrubovaci strategii.
+;==============================================================================
+
+G18 DIAMON
+
+G0 X=R1-2*R72-2.0  Z0
+G1 X=R1-2*R72-0.4  Z0                ; celo u vstupu do diry
+G1 X=R1-2*R72      Z=-0.2            ; srazeni 0,2 na vstupu
+G1 X=R1-2*R72      Z=R66             ; valec diry
+G1 X=R1-2*R72-2.0  Z=R66             ; vystup kontury
+
+M17

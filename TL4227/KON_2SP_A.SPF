@@ -1,0 +1,38 @@
+;==============================================================================
+; KON_2SP_A.SPF - vnejsi kontura, TL4227, 2. SPANNEN
+;------------------------------------------------------------------------------
+; Kontura pro CYCLE95. Programuje se od cela (Z0 = zakladna A) smerem +Z.
+; Prumery a delky jsou definovany v TL4227_2SP.MPF.
+;
+; !! POZOR - poradi prvku a poloha kuzele 30 st. je NAVRH !!
+; Osove polohy R67..R69 nejsou na TL4227 kotovany - overit proti modelu
+; F1.31122.01-1000_VBZ16 a pripadne prerovnat.
+;==============================================================================
+
+G18 DIAMON
+
+; --- start kontury na cele ---------------------------------------------------
+G0 X=R1  Z0                          ; start u diry D59,97, celo Z0 (zakladna A)
+
+; --- celo -> D92 (pomocna, poz.34) ------------------------------------------
+G1 X=R9-0.4 Z0
+G1 X=R9     Z=-0.2                   ; srazeni 0,2 (poz.37)
+G1 X=R9     Z=R34                    ; do Z = 1,15 +-0,15 (poz.3)
+
+; --- kuzel 30 +-1 st. (poz.9) -----------------------------------------------
+G1 X=R8     Z=R68  ANG=R42           ; nabeh na D93,5 pod uhlem 30 st.
+;   >>> ANG a koncovy bod overit proti modelu; alternativne zadat oba
+;       koncove body a uhel vypustit.
+
+; --- D93,5 +0,1 (poz.1) ------------------------------------------------------
+G1 X=R8     Z=R67                    ; valec D93,5
+
+; --- odstupnovani 6,9 / 11,5 / 13,5 ------------------------------------------
+G1 X=R4     Z=R67                    ; celni prechod na D72,5
+G1 X=R4     Z=R32                    ; 11,5 +-0,05 bei D72,5 (poz.12)
+G1 X=R4     Z=R31                    ; 13,5 +-0,1 (poz.33)
+
+; --- vystup kontury ----------------------------------------------------------
+G1 X=R4     Z=R30                    ; 14,6 +-0,1 celkova delka (poz.10)
+
+M17

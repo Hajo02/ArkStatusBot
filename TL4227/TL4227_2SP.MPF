@@ -1,0 +1,164 @@
+;==============================================================================
+; TL4227 - 2. SPANNEN (prava strana dilu)
+;------------------------------------------------------------------------------
+; Zakaznik    : VW          Kundenzeichnung : 0GC 311 293
+; Rohteil     : S13108.00   Vykres          : TL4227, meritko 1:1
+; Stroj       : Scherer Feinbau VDM ("Scherer 80"), vertikalni pick-up
+; Rizeni      : SINUMERIK 840D sl
+; Material    : C45 / Cf53 (1.0503 / 1.1213), cca 200 HB
+; Chlazeni    : emulze 6-8 %, M8
+; Drsnost     : Rz 25 neni-li urceno jinak (poz. 36) / hrany 0,2 (poz. 37)
+;------------------------------------------------------------------------------
+; NULOVY BOD  G55:
+;   Z0 = obrabene volne celo prave strany = ZAKLADNA A
+;   +Z smerem do sklicidla,  X0 = osa vretena,  DIAMON
+;
+; UPINACI PLOCHY:
+;   Anlageflaeche (symbol O) = celo obrobene v 1. upnuti
+;   Spannflaeche  (symbol V) = vnejsi valcova plocha z 1. upnuti
+;   >>> POTVRDIT, ktera plocha je zakladna A a ktera B (viz seznam otazek).
+;       Na tom zavisi splneni kolmosti 0,08 A-B (poz.13) a rovnobeznosti
+;       0,02 B (poz.14) - dosedaci plochy musi byt ciste a bez otrepu.
+;
+; ZNAKY OBRABENE V TOMTO UPNUTI:
+;   poz.  1  D93,5 +0,1/0            poz. 10  14,6 +-0,1 (celkova delka)
+;   poz. 34  D92 (pomocna)           poz. 33  13,5 +-0,1
+;   poz.  9  30 +-1 st.              poz. 12  11,5 +-0,05 bei D72,5
+;   poz.  3  1,15 +-0,15             poz. 19  6,9 +-0,1
+;   detail Y: poz.11 4,55+-0,05, poz.20 5,83+-0,16 st. (Prufmass),
+;             poz.21 1,95+-0,05, poz.22 R0,3+-0,1, poz.24 0,3+-0,1x45+-1 st.,
+;             poz.30 60+-1 st., poz.31 45+-1 st., poz.32 R1+-0,2,
+;             poz.35 95+-1 st.
+;==============================================================================
+
+;------------------------------------------------------------------------------
+; NASTROJOVY LIST
+;------------------------------------------------------------------------------
+; T1 D1  Hrubovaci vnejsi 95 st.   CNMG 120408-PM, P25 (napr. GC4325)
+; T2 D1  Dokoncovaci vnejsi 93 st. VBMT 160404-WF / wiper CNMG 120404-WF
+; T5 D1  Zapichovaci b = 3,0 mm    CoroCut 2-edge / MB-07
+; T7 D1  Tvarovy nuz detail Y      >>> profil dle CAD modelu
+;------------------------------------------------------------------------------
+
+;==============================================================================
+; PARAMETRICKY BLOK KONTURY
+; Prumery a delky prevzaty z vykresu TL4227 (stredni hodnoty tolerancnich poli).
+; Parametry ">>> DOPLNIT" nejsou na TL4227 kotovany - prevzit z modelu
+; F1.31122.01-1000_VBZ16 vom 08.10.2015.
+;==============================================================================
+
+; --- PRUMERY -----------------------------------------------------------------
+R1  = 59.974        ; poz. 2  (D59,97 +0,008/0) - pomocna, hotova z 1. upnuti
+R4  = 72.500        ; poz.16  D72,5 (vazba ke kote 11,5 +-0,05)
+R8  = 93.550        ; poz. 1  D93,5 +0,1/0 -> stred pole
+R9  = 92.000        ; poz.34  D92 (pomocna, detail Y)
+
+; --- OSOVE KOTY OD ZAKLADNY A ------------------------------------------------
+R30 = 14.600        ; poz.10  14,6 +-0,1  celkova delka dilu
+R31 = 13.500        ; poz.33  13,5 +-0,1
+R32 = 11.500        ; poz.12  11,5 +-0,05 bei D72,5
+R33 = 6.900         ; poz.19  6,9 +-0,1
+R34 = 1.150         ; poz. 3  1,15 +-0,15
+R35 = 4.550         ; poz.11  4,55 +-0,05  (detail Y)
+R36 = 1.950         ; poz.21  1,95 +-0,05  (detail Y)
+
+; --- UHLY A RADIUSY ----------------------------------------------------------
+R42 = 30.00         ; poz. 9  30 +-1 st.
+R43 = 95.00         ; poz.35  95 +-1 st.   (detail Y)
+R44 = 60.00         ; poz.30  60 +-1 st.   (detail Y)
+R45 = 45.00         ; poz.31  45 +-1 st.   (detail Y)
+R46 = 5.83          ; poz.20  5,83 +-0,16 st. (Prufmass, detail Y)
+R51 = 1.00          ; poz.32  R1 +-0,2     (detail Y)
+R52 = 0.30          ; poz.22  R0,3 +-0,1   (detail Y)
+
+; --- OSOVE POLOHY  >>> DOPLNIT Z MODELU -------------------------------------
+R67 = 0             ; Z konce prumeru R8 (D93,5)        >>> DOPLNIT
+R68 = 0             ; Z pocatku kuzele 30 st.           >>> DOPLNIT
+R69 = 0             ; Z konce kuzele 30 st.             >>> DOPLNIT
+
+; --- TECHNOLOGIE -------------------------------------------------------------
+R70 = 0.30          ; pridavek na prumer pri hrubovani
+R71 = 0.15          ; pridavek na celo pri hrubovani
+R80 = 2500          ; omezeni otacek LIMS [1/min]       >>> DOPLNIT dle stroje
+R81 = 2.0           ; bezpecnostni odstup v Z
+R82 = 3.0           ; bezpecnostni odstup v X
+
+;==============================================================================
+; BEZPECNOSTNI KONTROLA UPLNOSTI KONTURY
+;==============================================================================
+IF (R67==0) OR (R68==0) OR (R69==0)
+  MSG("TL4227 2.SP: OSOVE KOTY R67-R69 NEJSOU DOPLNENY - PROGRAM NELZE SPUSTIT")
+  M0
+  M30
+ENDIF
+
+;==============================================================================
+N10  ; ---------- ZAKLADNI NASTAVENI ----------
+G55 G18 G40 G90 DIAMON
+G95 SOFT FFWON
+MSG("TL4227 - 2. SPANNEN")
+
+N20  ; ---------- OP 10: ZAROVNANI CELA NA CELKOVOU DELKU 14,6 +-0,1 ----------
+; Delka 14,6 vznika odebranim cca 1,0 mm z min. 15,6 z 1. upnuti.
+; >>> POTVRDIT, ze min. 15,6 je skutecne mezioperacni delka po 1. upnuti.
+T="ROUGH_OD" D1
+M4                                   ; >>> POTVRDIT smysl otaceni dle stroje
+G96 S240 LIMS=R80 M8
+G0 X=R8+R82 Z=R81
+G1 Z=R71 F0.30                       ; hrubovani cela s pridavkem R71
+G1 X=R1-R82 F0.28
+G0 Z=R81
+T="FIN_OD" D1
+G96 S280 LIMS=R80
+G0 X=R8+R82 Z=R81
+G1 Z0 F0.15                          ; celo na hotovo -> celkova delka 14,6
+G1 X=R1-R82 F0.12
+G0 Z=R81
+
+N30  ; ---------- OP 20: HRUBOVANI VNEJSI KONTURY ----------
+T="ROUGH_OD" D1
+G96 S240 LIMS=R80 M8
+G0 X=R8+R82 Z=R81
+CYCLE95("KON_2SP_A",2.5,R71,R70,0,0.30,0.15,0.15,1,0,0,1)
+G0 X=R8+R82 Z=R81
+
+N40  ; ---------- OP 30: DOKONCENI D93,5 +0,1 A KUZELE 30 st. ----------
+T="FIN_OD" D1
+G96 S280 LIMS=R80 M8
+G0 X=R8+R82 Z=R81
+CYCLE95("KON_2SP_A",0,0,0,0,0.30,0.15,0.15,5,0,0,1)
+G0 X=R8+R82 Z=R81
+
+N50  ; ---------- OP 40: ODSTUPNOVANI DELEK 13,5 / 11,5 / 6,9 / 1,15 ----------
+; Kota 11,5 +-0,05 "bei D72,5" (poz.12) je vazana na prumer D72,5 z 1. upnuti.
+; >>> Pri prehozeni dilu se do teto koty promita presnost dosednuti na
+;     zakladnu A - kontrolovat prvni kus a nastavit korekci delky.
+; Prvky jsou soucasti kontury KON_2SP_A - viz tam.
+
+N60  ; ---------- OP 50: DETAIL Y (95 st./60 st./45 st./R1/R0,3/4,55/1,95) ----------
+; Profil s uhly 95 +-1 st. a 60 +-1 st., Prufmass 5,83 +-0,16 st.
+; >>> Presna kontura profilu neni na TL4227 - nutna z modelu.
+;     Provedeni: tvarovy nuz T7 (jeden zapich, drzi uhly a Prufmass 5,83 st.)
+;     nebo zapich T5 + kopirovani dokoncovacim nozem. Rozhodnout po dodani
+;     modelu a po vyjasneni pozadavku na drsnost profilu.
+; T="FORM_Y" D1                      ; T7
+; G96 S160 LIMS=R80 M8
+; G0 X=R8+R82 Z=R81
+; CYCLE95("KON_2SP_Y",...)  nebo primy zapich
+; G0 X=R8+R82 Z=R81
+
+N70  ; ---------- OP 60: SRAZENI HRAN 0,2 (poz.37) A 0,3x45 (poz.24) ----------
+T="FIN_OD" D1
+G96 S260 LIMS=R80 M8
+G0 X=R8+R82 Z=R81
+G1 Z=0.2 F0.12
+G1 X=R8-0.4 Z=-0.2 F0.10             ; sraz. 0,2x45 hrana celo/D93,5
+G0 X=R8+R82 Z=R81
+; sraz. 0,3+-0,1 x 45+-1 st. (poz.24) je soucasti detailu Y - viz OP 50
+
+N80  ; ---------- KONEC ----------
+M9
+G0 X=R8+20 Z=50
+M5
+MSG("TL4227 2.SP HOTOVO")
+M30
